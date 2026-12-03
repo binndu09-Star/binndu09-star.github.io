@@ -4,98 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Binndu — Websites &amp; Apps for $50 · First draft in 3 days</title>
-<meta name="description" content="Binndu designs and builds cinematic websites and mobile apps. Any website or app for $50, with the first draft in 3 days. See Vastuwalaa.com, Numerologywalaa.com, Aura Move and Bullet Boy.">
+<meta name="description" content="Binndu builds websites and mobile apps for $50, with the first draft in 3 days. See Vastuwalaa.com, Numerologywalaa.com, Aura Move and Bullet Boy.">
 <meta property="og:title" content="Binndu — Websites & Apps for $50">
-<meta property="og:description" content="Cinematic websites and apps. $50 flat. First draft in 3 days.">
-<meta property="og:image" content="assets/img/binndu.jpg">
-<meta name="theme-color" content="#0a0a0a">
+<meta property="og:description" content="Websites and apps for $50. First draft in 3 days.">
+<meta property="og:image" content="https://binndu09-star.github.io/assets/img/binndu.jpg">
+<meta name="theme-color" content="#f6e11e">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/play.css?v=2">
 </head>
-<body class="playground">
-
-<div class="loader" role="status" aria-label="Loading">
-  <div class="loader__bar"></div>
-  <div class="loader__inner">
-    <div class="loader__words"><span>Websites.</span><span>Apps.</span><span>Binndu.</span></div>
-  </div>
-  <div class="loader__hint mono">Press space / Esc — or tap — to skip</div>
-  <div class="loader__count">0%</div>
-</div>
+<body>
 
 <header class="hdr">
-  <a class="brand" href="index.html">Binndu<small>Websites &amp; Apps</small></a>
-  <nav class="nav mono" aria-label="Main">
+  <a href="index.html">Binndu</a>
+  <span class="role">Website &amp; App maker</span>
+  <nav aria-label="Main">
+    <a href="work.html#/projects">Work</a>
+    <a href="work.html#/apps" class="hide-sm">Apps</a>
     <a href="index.html" aria-current="page">Playground</a>
-    <a href="work.html#projects">Projects<sup>01</sup></a>
-    <a href="work.html#apps" class="hide-sm">Apps<sup>02</sup></a>
-    <a href="#contact" data-open-contact>Contact</a>
+    <a href="work.html#/contact">Contact</a>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </nav>
 </header>
 
 <main>
-  <div class="canvas" aria-label="Playground of work — drag to explore"></div>
+  <section class="hero" id="hero" aria-label="Intro">
+    <p class="hero__intro">I make websites and apps that bring you clients. Each one is fast, beautiful and ready to share. Every project costs $50, and the first draft is ready in 3 days.</p>
+    <h1 class="headline" data-headline aria-live="polite">
+      <span class="ln">Welcome to</span><span class="ln">my website</span><span class="ln">playground</span>
+    </h1>
+    <p class="hero__hint"><span class="mouse">(Click to feed the bee)</span><span class="touch">(Tap to feed the bee)</span></p>
+  </section>
 
-  <div class="pg-overlay">
-    <div class="pg-title">
-      <h1>I build websites &amp; apps <em>that win you clients.</em></h1>
-      <p>Cinematic, fast and made for your business. Two live websites and two apps so far, and yours could be next.</p>
+  <section class="gallery" aria-label="Selected work">
+    <div class="col col-l">
+      <a class="item web r1 rv" href="work.html#/p/vastuwalaa" data-say="A whole house tour, by scrolling!" data-speed=".06">
+        <div class="item__media"><video muted loop playsinline preload="none" poster="assets/img/vastu-poster.jpg" src="assets/video/vastu-scroll.mp4"></video><span class="item__tag">Live website</span></div>
+        <p class="item__cap">Vastuwalaa.com <small>2026</small></p>
+      </a>
+      <a class="item phone r3 rv" href="work.html#/p/auramove" data-say="It even counts my steps" data-speed="-.04">
+        <div class="item__media"><video muted loop playsinline preload="none" poster="assets/img/auramove-poster.jpg" src="assets/video/auramove.mp4"></video><span class="item__tag">Mobile app</span></div>
+        <p class="item__cap">Aura Move <small>2026</small></p>
+      </a>
+      <a class="item portrait r5 rv" href="work.html#/" data-say="That's Binndu, my boss" data-speed=".08">
+        <div class="item__media"><img src="assets/img/binndu.jpg" alt="Black-and-white portrait of Binndu" loading="lazy"></div>
+        <p class="item__cap">The maker <small>Binndu</small></p>
+      </a>
     </div>
-    <div class="pg-bar">
-      <span class="hint mono">Drag · scroll · explore</span>
-      <div class="offer-chip">
-        <strong>$50 · first draft in 3 days</strong>
-        <a class="btn" href="#contact" data-open-contact>Start a project</a>
-      </div>
+    <div class="col col-r">
+      <a class="item web r2 rv" href="work.html#/p/numerologywalaa" data-say="Every number has a story" data-speed="-.05">
+        <div class="item__media"><video muted loop playsinline preload="none" poster="assets/img/numero-poster.jpg" src="assets/video/numero-scroll.mp4"></video><span class="item__tag">Live website</span></div>
+        <p class="item__cap">Numerologywalaa.com <small>2026</small></p>
+      </a>
+      <a class="item phone r4 rv" href="work.html#/p/bulletboy" data-say="Points! I love points" data-speed=".05">
+        <div class="item__media"><video muted loop playsinline preload="none" poster="assets/img/bulletboy-poster.jpg" src="assets/video/bulletboy.mp4"></video><span class="item__tag">Mobile app</span></div>
+        <p class="item__cap">Bullet Boy <small>2026</small></p>
+      </a>
+      <p class="blurb rv">Two live websites and two apps, all designed and built by me. Yours could be next: one flat price of $50, and the first draft in 3 days.</p>
     </div>
-  </div>
+  </section>
 
-  <noscript>
-    <p style="padding:120px 24px">Work: <a href="https://vastuwalaa.com">Vastuwalaa.com</a>, <a href="https://numerologywalaa.com">Numerologywalaa.com</a>, Aura Move app, Bullet Boy app. Contact: binndu09@gmail.com · +971 50 399 3175.</p>
-  </noscript>
+  <section class="outro" id="contact" aria-label="Contact">
+    <h2 class="headline" data-headline="outro">
+      <span class="ln">Let's build</span><span class="ln">your website</span><span class="ln">for $50</span>
+    </h2>
+    <div class="cta">
+      <a class="pill solid" href="https://wa.me/971503993175?text=Hi%20Binndu%2C%20I%27d%20like%20a%20website%20%2F%20app%20for%20%2450." target="_blank" rel="noopener">WhatsApp me ↗</a>
+      <a class="pill" href="mailto:binndu09@gmail.com?subject=New%20project%20%E2%80%94%20%2450%20website%20%2F%20app">Email me</a>
+      <a class="pill" href="work.html#/projects">See the work</a>
+    </div>
+    <footer class="foot">
+      <span>First draft in 3 days</span>
+      <span class="mid">
+        <a href="https://wa.me/971503993175" target="_blank" rel="noopener">WhatsApp</a><i>•</i>
+        <a href="mailto:binndu09@gmail.com">binndu09@gmail.com</a><i>•</i>
+        <a href="tel:+971503993175">+971 50 399 3175</a>
+      </span>
+      <span class="end">© <span data-year>2026</span></span>
+    </footer>
+  </section>
 </main>
 
-<!-- contact drawer -->
-<div class="drawer" id="contact" aria-hidden="true">
-  <div class="drawer__scrim"></div>
-  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="c-title">
-    <button class="drawer__close" aria-label="Close">×</button>
-    <p class="mono">Start a project</p>
-    <h2 id="c-title">Your site, <em>in 3 days.</em></h2>
-    <p class="lede">Tell me what you do. I'll send the first draft of your website or app within 3 days, then we refine it together.</p>
-    <div class="price">
-      <div><div class="n">$50</div><div class="mono">Website or app</div></div>
-      <div><div class="n">3 days</div><div class="mono">To first draft</div></div>
-    </div>
-    <ul class="contact-list">
-      <li><a href="https://wa.me/971503993175?text=Hi%20Binndu%2C%20I%27d%20like%20a%20website%20%2F%20app%20for%20%2450." target="_blank" rel="noopener"><span>WhatsApp · +971 50 399 3175</span><span>↗</span></a></li>
-      <li><a href="tel:+971503993175"><span>Call · +971 50 399 3175</span><span>↗</span></a></li>
-      <li><a href="mailto:binndu09@gmail.com?subject=New%20project%20%E2%80%94%20%2450%20website%20%2F%20app"><span>binndu09@gmail.com</span><span>↗</span></a></li>
-    </ul>
-    <form class="brief">
-      <div class="row">
-        <label><span class="mono">Your name</span><input name="name" autocomplete="name" required></label>
-        <label><span class="mono">I need a</span>
-          <select name="type"><option>website</option><option>mobile app</option><option>website + app</option></select></label>
-      </div>
-      <label><span class="mono">Business / idea</span><input name="business" placeholder="e.g. a dental clinic in Dubai"></label>
-      <label><span class="mono">Anything else</span><textarea name="details" placeholder="Pages, colours, sites you like…"></textarea></label>
-      <div class="btns">
-        <button class="btn btn--solid" type="submit" value="whatsapp">Send on WhatsApp</button>
-        <button class="btn" type="submit" value="email">Send by email</button>
-      </div>
-      <p class="note">This opens WhatsApp or your email app with your message ready to send.</p>
-    </form>
-  </aside>
+<!-- the honeybee -->
+<div class="bee-shadow" aria-hidden="true"></div>
+<div class="bee" aria-hidden="true">
+  <div class="bee__body">
+    <svg viewBox="0 0 64 64">
+      <g class="wing"><ellipse cx="27" cy="16" rx="9" ry="13" fill="#eef6f7" fill-opacity=".85" stroke="#06231a" stroke-width="1.4"/></g>
+      <g class="wing w2"><ellipse cx="37" cy="17" rx="8" ry="12" fill="#ffffff" fill-opacity=".7" stroke="#06231a" stroke-width="1.4"/></g>
+      <path d="M53 37 l7 2 -7 3z" fill="#06231a"/>
+      <ellipse cx="33" cy="38" rx="21" ry="16" fill="#ffd21a" stroke="#06231a" stroke-width="2"/>
+      <path d="M29 23.5c-3 9-3 20 0 29" stroke="#06231a" stroke-width="5" fill="none"/>
+      <path d="M40 24c3 8 3 19 0 28" stroke="#06231a" stroke-width="5" fill="none"/>
+      <circle cx="19" cy="34" r="3.4" fill="#06231a"/><circle cx="18" cy="33" r="1.1" fill="#fff"/>
+      <path d="M15 41q4 3.5 8 .5" stroke="#06231a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="22.5" cy="40.5" r="2.3" fill="#ff8a5c" fill-opacity=".7"/>
+      <path d="M19 24q-4-8-9-8" stroke="#06231a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="16" r="2" fill="#06231a"/>
+      <path d="M23 23q0-8-4-11" stroke="#06231a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="19" cy="12" r="2" fill="#06231a"/>
+    </svg>
+  </div>
 </div>
+<div class="bubble" aria-hidden="true"></div>
 
-<div class="cursor" aria-hidden="true"><span>Drag</span></div>
-<div class="grain" aria-hidden="true"></div>
-
-<script src="js/common.js?v=1"></script>
-<script src="js/playground.js?v=1"></script>
+<script src="js/play.js?v=2"></script>
 </body>
 </html>
