@@ -190,6 +190,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .big2{display:flex;gap:6vw;margin:46px 0 50px}
 .big2 div{font-family:var(--display);font-size:clamp(54px,7vw,120px);line-height:.9}
 .big2 small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;opacity:.7;margin-top:8px}
+.deal{max-width:860px;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:0 0 54px;font-size:14px;line-height:1.55}
+.deal h2{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:10px}
+.deal ul{list-style:none;display:grid;gap:7px}
+.deal li{position:relative;padding-left:22px}
+.deal li::before{content:"+";position:absolute;left:0;color:var(--blue);font-weight:700}
+.deal__col--not li::before{content:"3";color:var(--red)}
+.deal__note{grid-column:1/-1;font-size:13px;opacity:.75}
+.deal__why{grid-column:1/-1;border-top:1px dashed rgba(30,26,20,.35);padding-top:18px}
+.deal__why p{max-width:640px}
 .brief{max-width:860px;display:grid;gap:16px;margin-top:40px}
 .brief label{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .brief input,.brief select,.brief textarea{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:#1e1a14;background:transparent;border:0;border-bottom:1px dashed rgba(30,26,20,.45);padding:8px 0;border-radius:0}
@@ -246,6 +255,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .step{grid-template-columns:40px 1fr}
   .step em{display:none}
   .big2{flex-direction:column;gap:20px}
+  .deal{grid-template-columns:1fr}
   .contact h1{font-size:18vw}
   .contact{padding-top:110px}
   .rail{right:6px;top:70px;bottom:40px;width:5px}
