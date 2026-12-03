@@ -16,21 +16,52 @@
     ln.innerHTML = [...text].map((c) => `<span class="ch" aria-hidden="true">${c === " " ? "&nbsp;" : c}</span>`).join("");
     return [...ln.children];
   };
-  // on phones, every line of the giant headline is sized to fill the full width
+  // fit each line to the screen width (phones only)
   function fitLines(lines) {
-    if (innerWidth >= 700) { lines.forEach((ln) => (ln.style.fontSize = "")); return; }
-    const avail = innerWidth - 28; // full screen width minus a small margin
-    lines.forEach((ln) => {
+    if (innerWidth >= 700) { lines.forEach((ln) => (ln.style.fontSize = "")); return []; }
+    const avail = innerWidth - 30;
+    return lines.map((ln) => {
       ln.style.fontSize = "100px";
       let w = 0; for (const c of ln.children) w += c.getBoundingClientRect().width;
-      ln.style.fontSize = Math.min(innerWidth * 0.42, (100 * avail) / Math.max(1, w)) + "px";
+      const size = avail / (Math.max(1, w) / 100 + 0.1); // + side padding of the line
+      ln.style.fontSize = size + "px";
+      return size;
     });
   }
+  const isPhone = () => innerWidth < 700;
+  // phones: one word per line (short words share a line) so the headline fills the screen
+  function phoneLines(lines) {
+    const out = [];
+    for (const w of lines.join(" ").split(/\s+/)) {
+      const last = out[out.length - 1];
+      if (last !== undefined && last.length < 4) out[out.length - 1] = last + " " + w; else out.push(w);
+    }
+    if (out.length > 1 && out[out.length - 1].length < 4) out[out.length - 2] += " " + out.pop();
+    return out;
+  }
   const hero = document.querySelector("[data-headline]:not([data-headline='outro'])");
-  const heroLines = [...hero.querySelectorAll(".ln")];
+  const intro = document.querySelector(".hero__intro"), hint = document.querySelector(".hero__hint");
+  let heroLines = [];
+  function setHero(lines) {
+    const ls = isPhone() ? phoneLines(lines) : lines;
+    hero.setAttribute("aria-label", lines.join(" "));
+    hero.innerHTML = ls.map(() => '<span class="ln"></span>').join("");
+    heroLines = [...hero.children];
+    heroLines.forEach((ln, i) => split(ln, ls[i]));
+    fitHero();
+  }
+  function fitHero() {
+    const sizes = fitLines(heroLines);
+    if (!sizes.length) return;
+    // then shrink everything together if the stack is taller than the space left on screen
+    const top = intro.getBoundingClientRect().bottom + scrollY + 12;
+    const budget = innerHeight - top - hint.offsetHeight - 40;
+    const total = sizes.reduce((h, z) => h + z * 0.9, 0);
+    const k = Math.min(1, budget / total);
+    heroLines.forEach((ln, i) => (ln.style.fontSize = sizes[i] * k + "px"));
+  }
   let setIdx = 0, busy = false;
-  heroLines.forEach((ln, i) => split(ln, SETS[0][i]));
-  fitLines(heroLines);
+  setHero(SETS[0]);
 
   function riseIn(chars, delay = 0) {
     if (reduce) return;
@@ -50,8 +81,7 @@
         { duration: reduce ? 0 : 380, delay: reduce ? 0 : i * 60 + k * 14, easing: "cubic-bezier(.6,0,.8,.2)", fill: "forwards" }).finished);
     }));
     Promise.all(outs).then(() => {
-      heroLines.forEach((ln, i) => split(ln, SETS[setIdx][i]));
-      fitLines(heroLines);
+      setHero(SETS[setIdx]);
       heroLines.forEach((ln, i) => riseIn([...ln.children], i * 70));
       if (setIdx === SETS.length - 1) guideToWork();
       setTimeout(() => (busy = false), 500);
@@ -63,8 +93,14 @@
   const outroLines = [...outro.querySelectorAll(".ln")];
   outroLines.forEach((ln) => split(ln, ln.textContent));
   fitLines(outroLines);
-  document.fonts && document.fonts.ready.then(() => { fitLines(heroLines); fitLines(outroLines); });
-  addEventListener("resize", () => { fitLines(heroLines); fitLines(outroLines); });
+  document.fonts && document.fonts.ready.then(() => { fitHero(); fitLines(outroLines); });
+  let lastW = innerWidth;
+  addEventListener("resize", () => {
+    // phones fire resize when the address bar hides; only rebuild when the width really changes
+    if (innerWidth !== lastW) { lastW = innerWidth; if (!busy) setHero(SETS[setIdx]); }
+    else fitHero();
+    fitLines(outroLines);
+  });
   new IntersectionObserver((es, o) => es.forEach((e) => {
     if (e.isIntersecting) { outroLines.forEach((ln, i) => riseIn([...ln.children], i * 110)); o.disconnect(); }
   }), { threshold: 0.35 }).observe(outro);
