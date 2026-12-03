@@ -48,6 +48,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .go-work:hover{transform:scale(1.05)}
 .go-work span{transition:transform .3s var(--ease)}
 .go-work:hover span{transform:translateX(5px)}
+.go-work{transition:transform .3s var(--ease),opacity .6s var(--ease),visibility .6s}
+.go-work.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px)}
 
 /* bee */
 .bee{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:86px;height:86px;margin:-43px 0 0 -43px;will-change:transform}

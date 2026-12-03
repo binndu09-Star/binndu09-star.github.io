@@ -107,6 +107,9 @@
   let face = 1, t = 0, guide = null;
   // last headline ("Your idea, live on the web"): the bee shows the way to the work
   function guideToWork() {
+    // the dark "Look at my work" button only appears with this headline, then stays
+    const btn = document.querySelector(".go-work.is-hidden");
+    if (btn) { btn.classList.remove("is-hidden"); btn.removeAttribute("tabindex"); btn.removeAttribute("aria-hidden"); }
     const el = document.querySelector(".work-tab");
     if (!el) return;
     guide = { el, until: performance.now() + 5200 };
