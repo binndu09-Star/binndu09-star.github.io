@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Binndu — Websites &amp; Apps for $50 · First draft in 3 days</title>
+<meta name="description" content="Binndu designs and builds cinematic websites and mobile apps. Any website or app for $50, with the first draft in 3 days. See Vastuwalaa.com, Numerologywalaa.com, Aura Move and Bullet Boy.">
+<meta property="og:title" content="Binndu — Websites & Apps for $50">
+<meta property="og:description" content="Cinematic websites and apps. $50 flat. First draft in 3 days.">
+<meta property="og:image" content="assets/img/binndu.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body class="playground">
+
+<div class="loader" role="status" aria-label="Loading">
+  <div class="loader__bar"></div>
+  <div class="loader__inner">
+    <div class="loader__words"><span>Websites.</span><span>Apps.</span><span>Binndu.</span></div>
+  </div>
+  <div class="loader__hint mono">Press space / Esc — or tap — to skip</div>
+  <div class="loader__count">0%</div>
+</div>
+
+<header class="hdr">
+  <a class="brand" href="index.html">Binndu<small>Websites &amp; Apps</small></a>
+  <nav class="nav mono" aria-label="Main">
+    <a href="index.html" aria-current="page">Playground</a>
+    <a href="work.html#projects">Projects<sup>01</sup></a>
+    <a href="work.html#apps" class="hide-sm">Apps<sup>02</sup></a>
+    <a href="#contact" data-open-contact>Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="canvas" aria-label="Playground of work — drag to explore"></div>
+
+  <div class="pg-overlay">
+    <div class="pg-title">
+      <h1>I build websites &amp; apps <em>that win you clients.</em></h1>
+      <p>Cinematic, fast and made for your business. Two live websites and two apps so far, and yours could be next.</p>
+    </div>
+    <div class="pg-bar">
+      <span class="hint mono">Drag · scroll · explore</span>
+      <div class="offer-chip">
+        <strong>$50 · first draft in 3 days</strong>
+        <a class="btn" href="#contact" data-open-contact>Start a project</a>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding:120px 24px">Work: <a href="https://vastuwalaa.com">Vastuwalaa.com</a>, <a href="https://numerologywalaa.com">Numerologywalaa.com</a>, Aura Move app, Bullet Boy app. Contact: binndu09@gmail.com · +971 50 399 3175.</p>
+  </noscript>
+</main>
+
+<!-- contact drawer -->
+<div class="drawer" id="contact" aria-hidden="true">
+  <div class="drawer__scrim"></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <button class="drawer__close" aria-label="Close">×</button>
+    <p class="mono">Start a project</p>
+    <h2 id="c-title">Your site, <em>in 3 days.</em></h2>
+    <p class="lede">Tell me what you do. I'll send the first draft of your website or app within 3 days, then we refine it together.</p>
+    <div class="price">
+      <div><div class="n">$50</div><div class="mono">Website or app</div></div>
+      <div><div class="n">3 days</div><div class="mono">To first draft</div></div>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://wa.me/971503993175?text=Hi%20Binndu%2C%20I%27d%20like%20a%20website%20%2F%20app%20for%20%2450." target="_blank" rel="noopener"><span>WhatsApp · +971 50 399 3175</span><span>↗</span></a></li>
+      <li><a href="tel:+971503993175"><span>Call · +971 50 399 3175</span><span>↗</span></a></li>
+      <li><a href="mailto:binndu09@gmail.com?subject=New%20project%20%E2%80%94%20%2450%20website%20%2F%20app"><span>binndu09@gmail.com</span><span>↗</span></a></li>
+    </ul>
+    <form class="brief">
+      <div class="row">
+        <label><span class="mono">Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span class="mono">I need a</span>
+          <select name="type"><option>website</option><option>mobile app</option><option>website + app</option></select></label>
+      </div>
+      <label><span class="mono">Business / idea</span><input name="business" placeholder="e.g. a dental clinic in Dubai"></label>
+      <label><span class="mono">Anything else</span><textarea name="details" placeholder="Pages, colours, sites you like…"></textarea></label>
+      <div class="btns">
+        <button class="btn btn--solid" type="submit" value="whatsapp">Send on WhatsApp</button>
+        <button class="btn" type="submit" value="email">Send by email</button>
+      </div>
+      <p class="note">This opens WhatsApp or your email app with your message ready to send.</p>
+    </form>
+  </aside>
+</div>
+
+<div class="cursor" aria-hidden="true"><span>Drag</span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="js/common.js?v=1"></script>
+<script src="js/playground.js?v=1"></script>
+</body>
+</html>
