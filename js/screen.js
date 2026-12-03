@@ -182,7 +182,7 @@
   /* ---------- email form ----------
      Sends straight to the inbox through Web3Forms once WEB3FORMS_KEY is set.
      Until then it opens the visitor's email app with the message filled in. */
-  const WEB3FORMS_KEY = "";
+  const WEB3FORMS_KEY = "4396f13a-cfb1-4c7e-a588-d9659633e119"; // public key, sends to binndu09@gmail.com
   const form = document.querySelector("[data-brief]");
   const status = form.querySelector(".form-status");
   form.addEventListener("submit", async (e) => {
