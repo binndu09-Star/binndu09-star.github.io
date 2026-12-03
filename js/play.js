@@ -40,7 +40,7 @@
     return out;
   }
   const hero = document.querySelector("[data-headline]:not([data-headline='outro'])");
-  const intro = document.querySelector(".hero__intro"), hint = document.querySelector(".hero__hint");
+  const intro = document.querySelector(".hero__intro"), hint = document.querySelector(".hero__foot");
   let heroLines = [];
   function setHero(lines) {
     const ls = isPhone() ? phoneLines(lines) : lines;
@@ -88,22 +88,13 @@
     });
   }
 
-  // outro headline rises when it scrolls in
-  const outro = document.querySelector("[data-headline='outro']");
-  const outroLines = [...outro.querySelectorAll(".ln")];
-  outroLines.forEach((ln) => split(ln, ln.textContent));
-  fitLines(outroLines);
-  document.fonts && document.fonts.ready.then(() => { fitHero(); fitLines(outroLines); });
+  document.fonts && document.fonts.ready.then(fitHero);
   let lastW = innerWidth;
   addEventListener("resize", () => {
     // phones fire resize when the address bar hides; only rebuild when the width really changes
     if (innerWidth !== lastW) { lastW = innerWidth; if (!busy) setHero(SETS[setIdx]); }
     else fitHero();
-    fitLines(outroLines);
   });
-  new IntersectionObserver((es, o) => es.forEach((e) => {
-    if (e.isIntersecting) { outroLines.forEach((ln, i) => riseIn([...ln.children], i * 110)); o.disconnect(); }
-  }), { threshold: 0.35 }).observe(outro);
 
   /* ---------------- the bee ---------------- */
   const bee = document.querySelector(".bee");
@@ -134,7 +125,7 @@
     "First draft in 3 days",
     "Need a website? Buzz Binndu",
     "I hum while Binndu codes",
-    "Psst… scroll down",
+    "Tap Look at my work!",
     "Pollen = pixels",
     "Apps too, not just websites",
     "Click for snacks, please",
