@@ -195,7 +195,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deal ul{list-style:none;display:grid;gap:7px}
 .deal li{position:relative;padding-left:22px}
 .deal li::before{content:"+";position:absolute;left:0;color:var(--blue);font-weight:700}
-.deal__col--not li::before{content:"3";color:var(--red)}
+.deal__col--not li::before{content:"×";color:var(--red)}
 .deal__note{grid-column:1/-1;font-size:13px;opacity:.75}
 .deal__why{grid-column:1/-1;border-top:1px dashed rgba(30,26,20,.35);padding-top:18px}
 .deal__why p{max-width:640px}
