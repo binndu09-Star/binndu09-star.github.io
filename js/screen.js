@@ -1,16 +1,16 @@
-/* Work page: boot sequence, channel routing (#/, #/projects, #/apps, #/p/slug, #/contact) */
+/* Work page: boot sequence, channel routing (#/, #/websites, #/apps, #/p/slug, #/contact) */
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WA = "971503993175", EMAIL = "binndu09@gmail.com";
   const V = "assets/video/", I = "assets/img/";
 
   const WORK = [
-    { slug: "vastuwalaa", group: "projects", name: "Vastuwalaa", kind: "Website", year: "2026", url: "https://vastuwalaa.com", host: "vastuwalaa.com",
+    { slug: "vastuwalaa", group: "websites", name: "Vastuwalaa", kind: "Website", year: "2026", url: "https://vastuwalaa.com", host: "vastuwalaa.com",
       video: V + "vastu-scroll.mp4", poster: I + "vastu-poster.jpg",
       client: "Vastuwalaa", role: "Design & build", platform: "Web · mobile-ready",
       statement: "A Vastu consultant needed a site that feels like stepping inside a home. As you scroll, you walk through it room by room, and a compass shows what each direction means. A free calculator and a simple enquiry form turn visitors into clients.",
       feats: ["Cinematic scroll-through house tour", "Free Vastu direction calculator", "Blog with search-friendly articles", "Enquiry form and WhatsApp button", "Fast on phones", "Live on its own domain"] },
-    { slug: "numerologywalaa", group: "projects", name: "Numerologywalaa", kind: "Website", year: "2026", url: "https://numerologywalaa.com", host: "numerologywalaa.com",
+    { slug: "numerologywalaa", group: "websites", name: "Numerologywalaa", kind: "Website", year: "2026", url: "https://numerologywalaa.com", host: "numerologywalaa.com",
       video: V + "numero-scroll.mp4", poster: I + "numero-poster.jpg",
       client: "Numerologywalaa", role: "Design & build", platform: "Web · mobile-ready",
       statement: "A numerology practice wanted to look premium and personal. The site opens on a copper Lo Shu grid that comes alive as you scroll. Built-in birth-date and name-number calculators give visitors a reason to stay and get in touch.",
@@ -110,7 +110,8 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
     let v = "home", w = null;
-    if (h === "projects" || h === "apps" || h === "contact") v = h;
+    if (h === "projects") v = "websites"; // old links
+    else if (h === "websites" || h === "apps" || h === "contact") v = h;
     else if (h.startsWith("p/")) { w = WORK.find((x) => x.slug === h.slice(2)); if (w) v = "detail"; }
     const show = () => {
       if (w) renderDetail(w);
@@ -178,15 +179,46 @@
     addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Escape") { e.preventDefault(); endBoot(); } });
   }
 
-  /* ---------- brief form ---------- */
-  document.querySelector("[data-brief]").addEventListener("submit", (e) => {
+  /* ---------- email form ----------
+     Sends straight to the inbox through Web3Forms once WEB3FORMS_KEY is set.
+     Until then it opens the visitor's email app with the message filled in. */
+  const WEB3FORMS_KEY = "";
+  const form = document.querySelector("[data-brief]");
+  const status = form.querySelector(".form-status");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const d = new FormData(e.target);
-    const msg = ["Hi Binndu, I'd like a " + (d.get("type") || "website") + " for $50.",
-      d.get("name") && "Name: " + d.get("name"), d.get("business") && "Business: " + d.get("business"),
-      d.get("details") && "Details: " + d.get("details")].filter(Boolean).join("\n");
-    if (e.submitter && e.submitter.value === "email")
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("New project — $50 website / app")}&body=${encodeURIComponent(msg)}`;
-    else window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const d = new FormData(form);
+    status.className = "form-status";
+    if (!d.get("name") || !d.get("message") || !/^\S+@\S+\.\S+$/.test(d.get("email") || "")) {
+      status.textContent = "Please add your name, a valid email and a short message.";
+      status.classList.add("err");
+      return;
+    }
+    const lines = ["Name: " + d.get("name"), "Email: " + d.get("email")];
+    if (d.get("phone")) lines.push("Phone: " + d.get("phone"));
+    lines.push("Needs: " + d.get("type"));
+    if (d.get("business")) lines.push("Business: " + d.get("business"));
+    lines.push("", d.get("message"));
+    const body = lines.join("\n");
+    if (!WEB3FORMS_KEY) {
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("New project — " + d.get("type") + " for $50")}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; status.textContent = "Sending…";
+    d.append("access_key", WEB3FORMS_KEY);
+    d.append("subject", "New enquiry from your portfolio — " + d.get("type"));
+    d.append("from_name", "Binndu portfolio");
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", body: d });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      form.reset();
+      status.textContent = "Thank you! Your message is in my inbox. I'll reply soon.";
+      status.classList.add("ok");
+    } catch (err) {
+      status.innerHTML = `Sorry, that didn't send. Please email <a href="mailto:${EMAIL}">${EMAIL}</a> or WhatsApp me.`;
+      status.classList.add("err");
+    } finally { btn.disabled = false; }
   });
 })();

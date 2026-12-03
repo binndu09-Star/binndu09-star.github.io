@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------------- the TV ---------------- */
 .crt{position:fixed;inset:var(--inset);border-radius:var(--radius);overflow:hidden;background:var(--lilac);
   box-shadow:0 0 0 1px rgba(60,45,30,.12),0 24px 60px rgba(120,95,60,.22);transition:background .6s var(--ease);isolation:isolate}
-.crt[data-view="projects"]{background:var(--red);color:#f6e9e6}
+.crt[data-view="websites"]{background:var(--red);color:#f6e9e6}
 .crt[data-view="apps"]{background:var(--blue);color:#e9ecff}
 .crt[data-view="detail"]{background:var(--paper)}
 .crt[data-view="contact"]{background:#f4c65a;color:#1e1a14}
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .home__photo{position:absolute;left:50%;bottom:4vh;width:min(36vw,520px,60vh);transform:translateX(-50%);
   -webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 34%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 34%,#000 72%,transparent 100%)}
 .home__photo img{width:100%;filter:drop-shadow(0 30px 40px rgba(60,30,60,.25))}
-.home__name{position:absolute;left:50%;bottom:-1.6vw;transform:translateX(-50%);font-family:var(--display);font-size:clamp(90px,17vw,300px);line-height:.8;color:#2a2827;letter-spacing:.01em;white-space:nowrap}
+.home__name{position:absolute;left:50%;bottom:-1.6vw;transform:translateX(-50%);font-family:var(--display);font-size:clamp(90px,17vw,300px);line-height:.8;color:#ff5a1f;text-shadow:0 6px 0 rgba(120,30,0,.18);letter-spacing:.01em;white-space:nowrap}
 .chan{position:absolute;bottom:13vh;display:flex;align-items:flex-end;gap:10px;font-family:var(--display);line-height:.8;transition:transform .5s var(--ease),opacity .4s}
 .chan:hover{transform:scale(1.05)}
 .chan__label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(18px,2vw,30px);letter-spacing:.06em;padding-bottom:6px}
@@ -183,6 +183,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brief input:focus,.brief select:focus,.brief textarea:focus{outline:none;border-bottom-style:solid;border-color:#1e1a14}
 .brief .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .brief .btn{font-family:var(--sans)}
+.form-h{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,80px);text-transform:uppercase;margin-top:70px;line-height:1}
+.form-status{min-height:1.4em;font-size:15px;margin-top:6px}
+.form-status.ok{color:#0f5a2a}
+.form-status.err{color:#9b1c1c}
 .blink{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 

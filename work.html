@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Work — Binndu · Projects &amp; Apps</title>
-<meta name="description" content="Projects and apps by Binndu: Vastuwalaa.com, Numerologywalaa.com, Aura Move and Bullet Boy. Websites and apps for $50, first draft in 3 days.">
-<meta property="og:title" content="Work — Binndu · Projects & Apps">
+<title>Work — Binndu · Websites &amp; Apps</title>
+<meta name="description" content="Websites and apps by Binndu: Vastuwalaa.com, Numerologywalaa.com, Aura Move and Bullet Boy. Websites and apps for $50, first draft in 3 days.">
+<meta property="og:title" content="Work — Binndu · Websites & Apps">
 <meta property="og:description" content="Websites and apps for $50. First draft in 3 days.">
 <meta property="og:image" content="https://binndu09-star.github.io/assets/img/binndu.jpg">
 <meta name="theme-color" content="#f1ebe1">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/screen.css?v=3">
+<link rel="stylesheet" href="css/screen.css?v=4">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
       <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12"/><rect x="5" y="5" width="6" height="6"/></svg></span>
     </span>
     <span class="bar__right">
-      <a href="#/projects" data-nav="projects">Projects</a>
+      <a href="#/websites" data-nav="websites">Websites</a>
       <a href="#/apps" data-nav="apps">Apps</a>
       <a href="#/contact" data-nav="contact">Contact</a>
     </span>
@@ -47,16 +47,16 @@
       <p class="home__tag">Website &amp; app maker<b>$50 · 3 days</b>to your first draft</p>
       <figure class="home__photo"><img src="assets/img/binndu-cutout.webp" alt="Portrait of Binndu"></figure>
       <h1 class="home__name">BINNDU</h1>
-      <a class="chan chan--p" href="#/projects" data-big><span class="chan__label">Projects</span><span class="chan__num">01</span></a>
+      <a class="chan chan--p" href="#/websites" data-big><span class="chan__label">Websites</span><span class="chan__num">01</span></a>
       <a class="chan chan--a" href="#/apps" data-big><span class="chan__label">Apps</span><span class="chan__num">02</span></a>
       <a class="plus" href="#/contact" aria-label="Contact">+</a>
     </section>
 
     <!-- PROJECTS -->
-    <section class="view list" data-v="projects" aria-label="Projects">
-      <h1 class="list__title">Projects</h1>
+    <section class="view list" data-v="websites" aria-label="Websites">
+      <h1 class="list__title">Websites</h1>
       <p class="list__intro">I'm Binndu, a website and app maker. These are live websites I designed and built. Each one is cinematic, fast and made to bring in clients.</p>
-      <ul class="rows" data-rows="projects"></ul>
+      <ul class="rows" data-rows="websites"></ul>
       <div class="strip" aria-hidden="true"><div class="strip__track">
         <span>Cinematic scroll</span><span>•</span><span>Calculators</span><span>•</span><span>Blogs</span><span>•</span><span>SEO</span><span>•</span><span>WhatsApp leads</span><span>•</span><span>Contact forms</span><span>•</span>
         <span>Cinematic scroll</span><span>•</span><span>Calculators</span><span>•</span><span>Blogs</span><span>•</span><span>SEO</span><span>•</span><span>WhatsApp leads</span><span>•</span><span>Contact forms</span><span>•</span>
@@ -80,7 +80,7 @@
         <span>Voice input</span><span>•</span><span>AI coach</span><span>•</span><span>Points &amp; rewards</span><span>•</span><span>Trackers</span><span>•</span><span>Android &amp; iPhone</span><span>•</span>
         <span>Voice input</span><span>•</span><span>AI coach</span><span>•</span><span>Points &amp; rewards</span><span>•</span><span>Trackers</span><span>•</span><span>Android &amp; iPhone</span><span>•</span>
       </div></div>
-      <div class="list__end"><a class="btn fill" href="#/contact">Start for $50</a><a class="btn" href="#/projects">← See the websites</a></div>
+      <div class="list__end"><a class="btn fill" href="#/contact">Start for $50</a><a class="btn" href="#/websites">← See the websites</a></div>
     </section>
 
     <!-- DETAIL (filled by script) -->
@@ -96,17 +96,24 @@
         <li><a href="tel:+971503993175"><span>&gt; Call</span><span class="dots"></span><span>+971 50 399 3175</span></a></li>
         <li><a href="mailto:binndu09@gmail.com?subject=New%20project%20%E2%80%94%20%2450%20website%20%2F%20app"><span>&gt; Email</span><span class="dots"></span><span>binndu09@gmail.com</span></a></li>
       </ul>
-      <form class="brief" data-brief>
+      <h2 class="form-h">Email me</h2>
+      <form class="brief" data-brief novalidate>
         <div class="two">
           <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label>Phone / WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label>
           <label>I need a<select name="type"><option>website</option><option>mobile app</option><option>website + app</option></select></label>
         </div>
         <label>Business / idea<input name="business" placeholder="e.g. a bakery in Dubai"></label>
-        <label>Anything else<textarea name="details" placeholder="Pages, colours, sites you like…"></textarea></label>
+        <label>Your message<textarea name="message" required placeholder="Pages, colours, sites you like…"></textarea></label>
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off">
         <div class="list__end" style="margin-top:10px">
-          <button class="btn fill" type="submit" value="whatsapp">Send on WhatsApp</button>
-          <button class="btn" type="submit" value="email">Send by email</button>
+          <button class="btn fill" type="submit">Send email</button>
+          <a class="btn" href="https://wa.me/971503993175?text=Hi%20Binndu%2C%20I%27d%20like%20a%20website%20%2F%20app%20for%20%2450." target="_blank" rel="noopener">Or WhatsApp me</a>
         </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </div>
@@ -131,6 +138,6 @@
 <div class="preview" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
 <div class="cur" aria-hidden="true"></div>
 
-<script src="js/screen.js?v=2"></script>
+<script src="js/screen.js?v=4"></script>
 </body>
 </html>
