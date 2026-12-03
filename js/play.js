@@ -16,10 +16,21 @@
     ln.innerHTML = [...text].map((c) => `<span class="ch" aria-hidden="true">${c === " " ? "&nbsp;" : c}</span>`).join("");
     return [...ln.children];
   };
+  // on phones, every line of the giant headline is sized to fill the full width
+  function fitLines(lines) {
+    if (innerWidth >= 700) { lines.forEach((ln) => (ln.style.fontSize = "")); return; }
+    const avail = innerWidth - 28; // full screen width minus a small margin
+    lines.forEach((ln) => {
+      ln.style.fontSize = "100px";
+      let w = 0; for (const c of ln.children) w += c.getBoundingClientRect().width;
+      ln.style.fontSize = Math.min(innerWidth * 0.42, (100 * avail) / Math.max(1, w)) + "px";
+    });
+  }
   const hero = document.querySelector("[data-headline]:not([data-headline='outro'])");
   const heroLines = [...hero.querySelectorAll(".ln")];
   let setIdx = 0, busy = false;
   heroLines.forEach((ln, i) => split(ln, SETS[0][i]));
+  fitLines(heroLines);
 
   function riseIn(chars, delay = 0) {
     if (reduce) return;
@@ -39,7 +50,10 @@
         { duration: reduce ? 0 : 380, delay: reduce ? 0 : i * 60 + k * 14, easing: "cubic-bezier(.6,0,.8,.2)", fill: "forwards" }).finished);
     }));
     Promise.all(outs).then(() => {
-      heroLines.forEach((ln, i) => riseIn(split(ln, SETS[setIdx][i]), i * 70));
+      heroLines.forEach((ln, i) => split(ln, SETS[setIdx][i]));
+      fitLines(heroLines);
+      heroLines.forEach((ln, i) => riseIn([...ln.children], i * 70));
+      if (setIdx === SETS.length - 1) guideToWork();
       setTimeout(() => (busy = false), 500);
     });
   }
@@ -48,6 +62,9 @@
   const outro = document.querySelector("[data-headline='outro']");
   const outroLines = [...outro.querySelectorAll(".ln")];
   outroLines.forEach((ln) => split(ln, ln.textContent));
+  fitLines(outroLines);
+  document.fonts && document.fonts.ready.then(() => { fitLines(heroLines); fitLines(outroLines); });
+  addEventListener("resize", () => { fitLines(heroLines); fitLines(outroLines); });
   new IntersectionObserver((es, o) => es.forEach((e) => {
     if (e.isIntersecting) { outroLines.forEach((ln, i) => riseIn([...ln.children], i * 110)); o.disconnect(); }
   }), { threshold: 0.35 }).observe(outro);
@@ -60,7 +77,16 @@
 
   let bx = innerWidth * 0.62, by = innerHeight * 0.58, vx = 0, vy = 0;
   let mx = bx, my = by, hasMouse = false, lastMove = 0;
-  let face = 1, t = 0;
+  let face = 1, t = 0, guide = null;
+  // last headline ("Your idea, live on the web"): the bee shows the way to the work
+  function guideToWork() {
+    const el = document.querySelector(".work-tab");
+    if (!el) return;
+    guide = { el, until: performance.now() + 5200 };
+    el.classList.add("nudge");
+    setTimeout(() => el.classList.remove("nudge"), 5200);
+    say("Look at my work! →", 5000);
+  }
   const pollen = []; // {el, x, y} in page coordinates
 
   addEventListener("pointermove", (e) => {
@@ -107,7 +133,10 @@
   function beeFrame(now) {
     t += 1 / 60;
     let tx, ty;
-    if (pollen.length) {
+    if (guide && now < guide.until) {
+      const r = guide.el.getBoundingClientRect();
+      tx = r.left + r.width / 2 - 10; ty = r.bottom + 46;
+    } else if (pollen.length) {
       const p = pollen[0];
       tx = p.x - scrollX; ty = p.y - scrollY - 18;
       if (Math.hypot(tx - bx, ty - by) < 22) {

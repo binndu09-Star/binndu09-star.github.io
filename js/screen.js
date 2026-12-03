@@ -16,12 +16,14 @@
       statement: "A numerology practice wanted to look premium and personal. The site opens on a copper Lo Shu grid that comes alive as you scroll. Built-in birth-date and name-number calculators give visitors a reason to stay and get in touch.",
       feats: ["Cinematic Lo Shu grid intro", "Birth-date & name-number calculators", "Consultation and service pages", "Blog and FAQs", "WhatsApp enquiries", "Live on its own domain"] },
     { slug: "auramove", group: "apps", name: "Aura Move", kind: "Mobile app", year: "2026", tall: true,
-      video: V + "auramove.mp4", poster: I + "auramove-poster.jpg", still: I + "auramove-still.jpg",
+      video: V + "auramove.mp4", poster: I + "auramove-poster.jpg",
+      shots: [[I + "auramove-foodlog.jpg", "Food log filled in by voice"], [I + "auramove-summary.jpg", "Day summary: calories, protein, fibre, water"], [I + "auramove-coach.jpg", "AI coach feedback"]],
       client: "Aura Move", role: "Design & build", platform: "Mobile app",
       statement: "A health and nutrition companion that's easy to talk to. You say what you ate and it does the counting. It also tracks water, steps and workouts, checks in on your mood, and opens with a daily motivation from an AI coach.",
       feats: ["Voice meal logging", "AI coach & daily motivation", "Water, steps & workouts", "Mood check-ins", "Calories, protein & fibre", "Friendly, colourful design"] },
     { slug: "bulletboy", group: "apps", name: "Bullet Boy", kind: "Mobile app", year: "2026", tall: true,
-      video: V + "bulletboy.mp4", poster: I + "bulletboy-poster.jpg", still: I + "bulletboy-still.jpg",
+      video: V + "bulletboy.mp4", poster: I + "bulletboy-poster.jpg",
+      shots: [[I + "bulletboy-activities.jpg", "Activities that earn points"], [I + "bulletboy-rewards.jpg", "Rewards to spend points on"]],
       client: "Bullet Boy", role: "Design & build", platform: "Mobile app",
       statement: "A points-and-rewards app that makes progress feel like a game. Users finish tasks to earn points, watch their level grow, then spend points on rewards. Requests and history are all tracked in one place.",
       feats: ["Points wallet & levels", "Earn points for tasks", "Spend points on rewards", "Requests & approvals", "History of every point", "Bright, playful look"] },
@@ -71,8 +73,8 @@
   function renderDetail(w) {
     const idx = WORK.indexOf(w), next = WORK[(idx + 1) % WORK.length];
     const media = w.tall
-      ? `<div class="phones"><div class="handset"><video muted loop playsinline autoplay poster="${w.poster}" src="${w.video}"></video></div><div class="handset"><img src="${w.still}" alt="${w.name} screen" loading="lazy"></div></div>`
-      : `<div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>${w.host}</span></div><video muted loop playsinline autoplay poster="${w.poster}" src="${w.video}"></video></div>`;
+      ? `<div class="phones"><figure><div class="handset"><video muted loop playsinline autoplay preload="auto" poster="${w.poster}" src="${w.video}"></video></div><figcaption>Walkthrough</figcaption></figure>${w.shots.map(([src, cap]) => `<figure><div class="handset"><img src="${src}" alt="${w.name}: ${cap}" loading="lazy"></div><figcaption>${cap}</figcaption></figure>`).join("")}</div>`
+      : `<div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>${w.host}</span></div><video muted loop playsinline autoplay preload="auto" poster="${w.poster}" src="${w.video}"></video></div>`;
     const words = w.statement.split(" ").map((x) => `<span class="w">${x}</span>`).join(" ");
     detail.innerHTML = `
       <header class="d-hero"><span class="kind">${w.kind} · ${w.year}</span><h1>${w.name}</h1></header>
@@ -101,10 +103,49 @@
     const line = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.78;
     ws.forEach((w) => w.classList.toggle("lit", reduce || w.getBoundingClientRect().top < line));
   }
+  /* ---------- scrolling inside the TV: visible bar, arrow button, keyboard ---------- */
+  const rail = document.querySelector(".rail"), thumb = rail.querySelector(".rail__thumb");
+  const down = document.querySelector(".scroll-down");
+  function syncScroll() {
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const canScroll = max > 8;
+    rail.classList.toggle("on", canScroll);
+    down.classList.toggle("on", canScroll && scroller.scrollTop < max - 20);
+    if (!canScroll) return;
+    const h = rail.clientHeight, th = Math.max(40, h * scroller.clientHeight / scroller.scrollHeight);
+    thumb.style.height = th + "px";
+    thumb.style.transform = `translateY(${(h - th) * (scroller.scrollTop / max)}px)`;
+  }
   scroller.addEventListener("scroll", () => {
     litWords();
     bar.classList.toggle("solid", scroller.scrollTop > 40);
+    syncScroll();
   }, { passive: true });
+  addEventListener("resize", syncScroll);
+  const ro = new ResizeObserver(syncScroll); views.forEach((v) => ro.observe(v));
+  setInterval(syncScroll, 1000); // content (videos/images) can change height after load
+  down.addEventListener("click", () => scroller.scrollBy({ top: scroller.clientHeight * 0.8, behavior: "smooth" }));
+  // drag the thumb or click the track
+  let drag = null;
+  thumb.addEventListener("pointerdown", (e) => { drag = { y: e.clientY, top: scroller.scrollTop }; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
+  thumb.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const max = scroller.scrollHeight - scroller.clientHeight, track = rail.clientHeight - thumb.offsetHeight;
+    scroller.scrollTop = drag.top + (e.clientY - drag.y) * (max / Math.max(1, track));
+  });
+  thumb.addEventListener("pointerup", () => (drag = null));
+  rail.addEventListener("click", (e) => {
+    if (e.target === thumb) return;
+    const r = rail.getBoundingClientRect();
+    scroller.scrollTo({ top: ((e.clientY - r.top) / r.height) * (scroller.scrollHeight - scroller.clientHeight), behavior: "smooth" });
+  });
+  addEventListener("keydown", (e) => {
+    if (document.querySelector(".boot") || e.target.closest("input, textarea, select")) return;
+    const step = { ArrowDown: 80, ArrowUp: -80, PageDown: scroller.clientHeight * 0.85, PageUp: -scroller.clientHeight * 0.85, " ": scroller.clientHeight * 0.85 }[e.key];
+    if (step !== undefined) { e.preventDefault(); scroller.scrollBy({ top: e.shiftKey && e.key === " " ? -step : step, behavior: "smooth" }); }
+    else if (e.key === "End") scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+    else if (e.key === "Home") scroller.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   /* ---------- routing ---------- */
   function route() {
@@ -125,7 +166,7 @@
       else { left.textContent = "Home"; left.href = "#/"; }
       document.title = (v === "home" ? "Work" : v === "detail" ? w.name : v[0].toUpperCase() + v.slice(1)) + " — Binndu · Websites & Apps";
       prev.classList.remove("on");
-      setTimeout(litWords, 50);
+      setTimeout(() => { litWords(); syncScroll(); }, 50);
     };
     if (reduce || !crt.dataset.ready) { show(); crt.dataset.ready = "1"; return; }
     crt.classList.remove("switching"); void crt.offsetWidth; crt.classList.add("switching");

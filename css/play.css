@@ -26,7 +26,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hdr nav a:hover::after,.hdr nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
 .hdr nav a.work-tab{border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;transition:background .3s,color .3s}
 .hdr nav a.work-tab::after{display:none}
-.hdr nav a.work-tab:hover{background:var(--ink);color:var(--sun)}
+.hdr nav a.work-tab:hover,.hdr nav a.work-tab.nudge{background:var(--ink);color:var(--sun)}
+.hdr nav a.work-tab.nudge{animation:tabpulse .9s ease-in-out infinite}
+@keyframes tabpulse{50%{transform:scale(1.08)}}
 .eq{display:inline-flex;gap:2px;align-items:center;height:14px}
 .eq i{width:2px;background:var(--ink);animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(1){height:6px}.eq i:nth-child(2){height:12px;animation-delay:.2s}.eq i:nth-child(3){height:9px;animation-delay:.4s}.eq i:nth-child(4){height:4px;animation-delay:.1s}
@@ -105,7 +107,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hdr nav .hide-sm{display:none}
   .hdr nav a.work-tab{padding:6px 12px}
   .hero__intro{font-size:16px}
-  .headline{font-size:10.4vw;font-stretch:100%;font-variation-settings:"wdth" 100}
+  .headline{font-size:10.4vw;font-stretch:100%;font-variation-settings:"wdth" 100;align-self:stretch}
+  .hero{padding-left:12px;padding-right:12px}
   .outro .headline{font-size:10.4vw}
   .gallery{flex-direction:column}
   .col{width:100%}

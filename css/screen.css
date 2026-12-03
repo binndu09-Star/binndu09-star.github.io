@@ -47,6 +47,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes roll{to{top:120%}}
 .fx--ring{border-radius:50%;inset:6% 4%;border:1px solid currentColor;opacity:.12;transform:rotate(-8deg)}
 
+/* scroll rail + down button */
+.rail{position:absolute;z-index:26;right:14px;top:100px;bottom:60px;width:8px;border-radius:8px;background:color-mix(in srgb,currentColor 12%,transparent);opacity:0;transition:opacity .3s;cursor:pointer}
+.rail.on{opacity:1}
+.rail__thumb{width:100%;border-radius:8px;background:color-mix(in srgb,currentColor 55%,transparent);cursor:grab}
+.rail__thumb:active{cursor:grabbing}
+.crt[data-view="home"] .rail{display:none}
+.scroll-down{position:absolute;z-index:26;right:34px;bottom:26px;width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;
+  background:color-mix(in srgb,currentColor 8%,rgba(255,255,255,.55));backdrop-filter:blur(6px);font-size:22px;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.scroll-down.on{opacity:1;pointer-events:auto;transform:none;animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.crt[data-view="home"] .scroll-down{display:none}
+
 /* channel switch */
 .switch{position:absolute;inset:0;z-index:40;pointer-events:none;background:#f4f1ea;opacity:0;transform:scaleY(1);border-radius:inherit}
 .crt.switching .switch{animation:chan .55s var(--ease)}
@@ -150,8 +163,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .frame__bar i{width:10px;height:10px;border-radius:50%;background:#c4bdb2}
 .frame__bar span{margin-left:12px;background:#f6f3ee;border-radius:6px;padding:4px 12px;font-size:11px;color:#6d665d;font-family:var(--mono)}
 .frame video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.phones{display:flex;gap:4vw;justify-content:center;flex-wrap:wrap}
-.handset{width:min(300px,70vw);aspect-ratio:9/19.5;border-radius:44px;padding:10px;background:#fbfaf7;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 40px 80px -30px rgba(80,60,30,.45)}
+.phones{display:flex;gap:3vw;justify-content:center;flex-wrap:wrap}
+.phones figure{display:grid;gap:14px;justify-items:center}
+.phones figcaption{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;text-align:center;max-width:240px}
+.handset{width:min(260px,70vw);aspect-ratio:9/19.5;border-radius:44px;padding:10px;background:#fbfaf7;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 40px 80px -30px rgba(80,60,30,.45)}
 .handset>*{width:100%;height:100%;border-radius:34px;overflow:hidden;object-fit:cover;background:#000}
 .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:0 5vw;margin-top:90px;border-top:1px solid rgba(0,0,0,.15)}
 .feats li{list-style:none;display:flex;gap:18px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.12);font-size:18px}
@@ -164,7 +179,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* CONTACT */
 .contact{padding:130px 6vw 80px;font-family:var(--mono)}
-.contact h1{font-family:var(--display);font-weight:400;font-size:clamp(80px,13vw,230px);line-height:.85;text-transform:uppercase}
+.contact h1{font-family:var(--display);font-weight:400;font-size:clamp(80px,13vw,230px);line-height:1;letter-spacing:.01em;word-spacing:.08em;text-transform:uppercase}
 .contact .lede{max-width:640px;font-size:16px;line-height:1.6;margin:26px 0 40px}
 .term{list-style:none;max-width:860px;font-size:clamp(14px,1.3vw,18px);text-transform:uppercase}
 .term li{padding:10px 0}
@@ -231,9 +246,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .step{grid-template-columns:40px 1fr}
   .step em{display:none}
   .big2{flex-direction:column;gap:20px}
+  .contact h1{font-size:18vw}
+  .contact{padding-top:110px}
+  .rail{right:6px;top:70px;bottom:40px;width:5px}
+  .scroll-down{right:16px;bottom:16px;width:46px;height:46px}
+  .d-hero h1{line-height:.95;font-size:15vw}
+  .list__title{line-height:.95}
   .fx--vig{box-shadow:inset 0 0 50px 10px rgba(0,0,0,.4)}
 }
 @media (prefers-reduced-motion:reduce){
   .fx--noise,.fx--roll,.strip__track,.blink{animation:none}
   .crt.switching .switch{animation:none}
 }
+.phones .handset img{object-fit:contain;background:#eef3f8}
