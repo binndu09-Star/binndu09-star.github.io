@@ -22,7 +22,7 @@
       statement: "A health and nutrition companion that's easy to talk to. You say what you ate and it does the counting. It also tracks water, steps and workouts, checks in on your mood, and opens with a daily motivation from an AI coach.",
       feats: ["Voice meal logging", "AI coach & daily motivation", "Water, steps & workouts", "Mood check-ins", "Calories, protein & fibre", "Friendly, colourful design"] },
     { slug: "bulletboy", group: "apps", name: "Bullet Boy", kind: "Mobile app", year: "2026", tall: true,
-      video: V + "bulletboy.mp4", poster: I + "bulletboy-poster.jpg",
+      video: V + "bulletboy.mp4?v=2", poster: I + "bulletboy-poster.jpg?v=2",
       shots: [[I + "bulletboy-activities.jpg", "Activities that earn points"], [I + "bulletboy-rewards.jpg", "Rewards to spend points on"]],
       client: "Bullet Boy", role: "Design & build", platform: "Mobile app",
       statement: "A points-and-rewards app that makes progress feel like a game. Users finish tasks to earn points, watch their level grow, then spend points on rewards. Requests and history are all tracked in one place.",
